@@ -1,4 +1,4 @@
-const todo = require("../Models/Student");
+const todo = require("../Models/TodoModel");
 
 exports.addTodo = async (req, res) => {
     const { task } = req.body;
