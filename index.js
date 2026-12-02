@@ -11,9 +11,12 @@ app.use(cors());
 
 app.use(express.json());
 
+connection();
+
 app.use("/students", require("./Routers/StudentRouter"));
 
-connection();
+app.use("/todo", require("./Routers/TodoRouter"));
+
 
 const PORT = process.env.PORT || 5000;
 
