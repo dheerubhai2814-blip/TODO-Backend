@@ -1,9 +1,9 @@
 const todo = require("../Models/TodoModel");
 
 exports.addTodo = async (req, res) => {
-    const { task } = req.body;
+    const { task,userId } = req.body;
     try {
-        await todo.create({ task });
+        await todo.create({ task, userId });
         res.status(201).json({ message: "Todo added successfully" });
     } catch (error) {
         res.status(500).json({ message: "Error adding todo", error });
@@ -12,7 +12,7 @@ exports.addTodo = async (req, res) => {
 
 exports.getTodos = async (req, res) => {
     try {
-        const allTodos = await todo.find();
+        const allTodos = await todo.find({ userId: req.params.userId });
         res.status(200).json(allTodos);
     } catch (error) {
         res.status(500).json({ message: "Error fetching todos", error });
